@@ -1,5 +1,5 @@
 name: My First Workflow
-on: push
+on: workflow_dispatch
 jobs:
     first_job:
         runs-on: ubuntu-latest
@@ -7,8 +7,13 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v7
             - name: Welcome Message
-              run: echo " This is my first Actions job!"  
-            - name: List files
-              run: ls -la
-            - name: Read content of README.md
-              run: cat README.md
+              run: |
+                echo " This is my first Actions job!" 
+                ls -la
+                cat README.md
+            # - name: List files
+            #   run: ls -la
+            # - name: Read content of README.md
+            #   run: cat README.md
+            - name: Generate ASCII value
+              run: cowsay -f dragon "Terraform Pipeline Successful!" >> dragon.txt

@@ -1,0 +1,21 @@
+name: Generate ASCII Art
+on: push
+
+jobs:
+    generate_ascii:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v7
+        - name: Install cowsay
+          run: sudo apt-get install -y cowsay
+        - name: Generate ASCII Art via cowsay cmd
+          run: cowsay -f dragon "Terraform Pipeline Successful!" >> dragon.txt
+        - name: Display ASCII Art
+          run: cat dragon.txt
+        - name: checkout repofiles
+          run: ls -la
+        - name: push artifacts
+          uses: actions/upload-artifact@v3
+          with:
+            name: dragon-ascii-art
