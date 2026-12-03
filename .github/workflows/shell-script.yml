@@ -1,0 +1,12 @@
+name: Shell script
+on: push
+jobs:
+    shell_script:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v7
+        - name: Run shell script
+          run: |
+           chmod +x ./asciscript.sh
+            bash ./asciscript.sh

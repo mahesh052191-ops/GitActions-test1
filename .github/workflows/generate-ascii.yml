@@ -1,5 +1,5 @@
 name: Generate ASCII Art
-on: push
+on: workflow_dispatch
 
 jobs:
     generate_ascii:
@@ -14,7 +14,7 @@ jobs:
         - name: Display ASCII Art
           run: cat dragon.txt
         - name: checkout repofiles
-          run: ls -la
+          run: ls -ltr
         - name: push artifacts
           uses: actions/upload-artifact@v7
           with:
