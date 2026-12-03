@@ -19,3 +19,4 @@ jobs:
           uses: actions/upload-artifact@v7
           with:
             name: dragon-ascii-art
+            path: dragon.txt
