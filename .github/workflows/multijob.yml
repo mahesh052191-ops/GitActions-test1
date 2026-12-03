@@ -1,0 +1,41 @@
+name: MultiJob Workflow
+on: push
+jobs: 
+  build-job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+      - name: Run shell script
+        run: |
+          chmod +x ./asciscript.sh
+          bash ./asciscript.sh
+      - name: push artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dragon_artifact
+          path: dragon.txt
+  Test-job:
+    runs-on: ubuntu-latest
+    needs: build-job1
+    steps:
+      - name: Download artifact from build-job1
+        uses: actions/download-artifact@v7
+        with:
+          name: dragon_artifact
+      - name: Test file existence
+        run: |
+          if [ -f "dragon.txt" ]; then
+            echo "File exists"
+          else
+            echo "File does not exist"
+  display_job3:
+    needs: [build-job1, Test-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from build-job1
+        uses: actions/download-artifact@v7
+        with:
+          name: dragon_artifact
+      - name: Display ASCII Art
+        run: cat dragon.txt

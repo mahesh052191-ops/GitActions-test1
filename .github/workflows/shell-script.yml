@@ -1,5 +1,5 @@
 name: Shell script
-on: push
+on: workflow_dispatch
 jobs:
     shell_script:
         runs-on: ubuntu-latest
