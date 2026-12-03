@@ -29,6 +29,7 @@ jobs:
             echo "File exists"
           else
             echo "File does not exist"
+          fi
   display_job3:
     needs: [build-job1, Test-job]
     runs-on: ubuntu-latest
